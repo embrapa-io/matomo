@@ -119,7 +119,7 @@ services:
       - backup:/backup
       - matomo:/matomo
     command: >
-      sh -c  "set -ex &&
+      sh -c  "set -e &&
         export BACKUP_DIR=matomo_$$(date +'%Y-%m-%d_%H-%M-%S') &&
         cd /backup && mkdir $$BACKUP_DIR &&
         cp -r /matomo/config /backup/$$BACKUP_DIR/ &&
@@ -144,7 +144,7 @@ services:
       - backup:/backup
       - matomo:/matomo
     command: >
-      sh -c  "set -ex &&
+      sh -c  "set -e &&
         export FILE_TO_RESTORE=${BACKUP_FILE_TO_RESTORE:-no_file_to_restore} &&
         test -f /backup/$$FILE_TO_RESTORE &&
         RESTORE_DIR=$$(mktemp -d) &&
